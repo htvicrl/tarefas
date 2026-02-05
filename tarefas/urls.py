@@ -22,10 +22,17 @@ from rest_framework import routers
 from django.urls import include
 
 router = routers.DefaultRouter()
-router.register('todo', TodoViewSet)
+router.register('todo', TodoViewSet,'todo')
+
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/v2/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/v2/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/v1/todo/<int:id>/', todo, name='tarefas_1'),
     path("api/v2/", include(router.urls)),
 ]

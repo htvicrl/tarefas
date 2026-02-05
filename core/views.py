@@ -2,7 +2,7 @@ from django.http import HttpResponse
 import json
 from core.models import Todo
 from datetime import  datetime, date
-from tarefas.wsgi import application
+
 
 #Serializer
 class TodoSerializer(json.JSONEncoder):
